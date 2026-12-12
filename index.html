@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120a1f">
+<title>Мелл-кликер — фанатская игра</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#120a1f;--card:#1f1333;--line:#3a2660;--hot:#ff2e7e;--acid:#d6ff3f;--text:#f4eefd;--mute:#a593c4}
+body{background:radial-gradient(900px 600px at 50% -10%,#3b1666,var(--bg) 70%) fixed var(--bg);color:var(--text);font:16px/1.4 system-ui,sans-serif;min-height:100vh;user-select:none;-webkit-user-select:none}
+.wrap{max-width:480px;margin:0 auto;padding:12px 14px calc(90px + env(safe-area-inset-bottom))}
+header{text-align:center}
+h1{font:900 15px system-ui;letter-spacing:.3em;color:var(--mute);text-transform:uppercase}
+#score{font:900 46px/1.1 Impact,system-ui;color:var(--acid);text-shadow:0 0 24px #d6ff3f66;font-variant-numeric:tabular-nums}
+#rate{color:var(--mute);font-size:13px}
+.tab{display:none}.tab.on{display:block}
+.stage{display:flex;justify-content:center;padding:22px 0}
+#big{width:min(74vw,290px);aspect-ratio:1;border-radius:50%;border:8px solid var(--acid);background:conic-gradient(#ff2e7e,#7b2cff,#ff2e7e);box-shadow:0 0 50px #ff2e7e77,0 14px 0 #5c0f33;cursor:pointer;touch-action:manipulation;overflow:hidden;color:#fff;font:900 44px Impact,system-ui;text-shadow:3px 3px 0 #000;transition:transform .06s,box-shadow .06s;position:relative}
+#big:active,#big.hit{transform:scale(.93) translateY(8px);box-shadow:0 0 70px #ff2e7ecc,0 4px 0 #5c0f33}
+#big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.bar{height:14px;background:var(--card);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,var(--acid),var(--hot))}
+#combo{text-align:center;font-weight:800;margin-top:6px;min-height:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px}
+button.btn{font:800 15px system-ui;border:0;border-radius:12px;padding:12px;background:var(--hot);color:#fff;cursor:pointer}
+button.btn:disabled{opacity:.4;cursor:default}
+.item{display:flex;gap:10px;align-items:center;width:100%;text-align:left;color:var(--text);font:inherit;cursor:pointer}
+.item i{font-style:normal;font-size:30px}.item b{display:block}.item small{color:var(--mute)}
+.item span{margin-left:auto;text-align:right;color:var(--acid);font-weight:800;white-space:nowrap}
+.item:disabled{opacity:.45}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#000;border:4px solid var(--acid);border-radius:20px;margin-top:14px}
+.reel{height:120px;overflow:hidden;border-radius:12px;background:linear-gradient(#cfc4e8,#fff 50%,#cfc4e8)}
+.strip div{height:120px;display:grid;place-items:center;font-size:62px}
+.win .reel{animation:flash .25s 6}
+@keyframes flash{50%{filter:brightness(1.4) hue-rotate(60deg)}}
+.bets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.bets button{background:var(--card);border:2px solid var(--line)}
+.bets button.on{border-color:var(--acid);color:var(--acid)}
+#spin{width:100%;margin-top:10px;font-size:22px;padding:18px}
+#result{text-align:center;font:900 22px Impact,system-ui;min-height:32px;margin-top:8px}
+table{width:100%;font-size:14px;border-collapse:collapse}td{padding:3px 0}td:last-child{text-align:right;color:var(--acid)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0c0616;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--mute);font:700 12px system-ui;padding:9px 0;cursor:pointer}
+nav button em{display:block;font-style:normal;font-size:22px}
+nav button.on{color:var(--acid)}
+.float{position:fixed;pointer-events:none;font:900 26px Impact,system-ui;color:var(--acid);text-shadow:2px 2px 0 #000;animation:up .8s ease-out forwards;z-index:9;white-space:nowrap}
+.float.crit{font-size:40px;color:var(--hot)}
+@keyframes up{to{transform:translateY(-110px);opacity:0}}
+.pop{position:fixed;width:130px;border-radius:14px;border:3px solid var(--acid);pointer-events:none;z-index:8;animation:pop 1.2s forwards}
+@keyframes pop{0%{transform:scale(0) rotate(-20deg)}20%{transform:scale(1.1) rotate(6deg)}80%{opacity:1}100%{opacity:0;transform:scale(1)}}
+#toast{position:fixed;left:12px;right:12px;top:10px;max-width:460px;margin:auto;background:var(--acid);color:#120a1f;font-weight:800;border-radius:12px;padding:12px;text-align:center;transform:translateY(-200%);transition:.3s;z-index:20}
+#toast.on{transform:none}
+.ach{opacity:.4}.ach.got{opacity:1;border-color:var(--acid)}
+input[type=range]{width:100%;accent-color:var(--hot)}
+label.btn{display:block;text-align:center;background:var(--line);border-radius:12px;padding:12px;font-weight:800;margin-top:8px;cursor:pointer}
+input[type=file]{display:none}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translate(-7px,3px)}50%{transform:translate(6px,-4px)}75%{transform:translate(-4px,2px)}}
+footer{color:var(--mute);font-size:12px;text-align:center;margin-top:18px}
+@media(prefers-reduced-motion:reduce){.shake,.win .reel{animation:none}}
+</style>
+</head>
+<body>
+<div id="toast" role="status"></div>
+<div class="wrap" id="wrap">
+<header><h1>Мелл-кликер</h1><div id="score">0</div><div id="rate"></div></header>
+
+<section class="tab on" id="t-click">
+  <div class="stage"><button id="big" aria-label="Кликнуть">ЖМИ!</button></div>
+  <div class="bar"><div id="fill"></div></div>
+  <div id="combo"></div>
+</section>
+
+<section class="tab" id="t-shop"></section>
+
+<section class="tab" id="t-slot">
+  <div class="reels" id="reels"></div>
+  <div id="result">Крути!</div>
+  <div class="bets" id="bets"></div>
+  <button class="btn" id="spin">КРУТИТЬ</button>
+  <div class="card"><table id="pay"></table></div>
+  <footer>Только игровые очки. Настоящих денег тут нет и быть не может.</footer>
+</section>
+
+<section class="tab" id="t-ach"></section>
+
+<section class="tab" id="t-set">
+  <div class="card">Громкость<input type="range" id="vol" min="0" max="100"></div>
+  <div class="card"><b>Свои мемы и крики</b><br><small id="media"></small>
+    <label class="btn">🖼 Добавить картинки<input type="file" id="fimg" accept="image/*" multiple></label>
+    <label class="btn">📢 Добавить крики<input type="file" id="fsnd" accept="audio/*" multiple></label>
+    <label class="btn" id="clr">🗑 Убрать добавленное</label>
+    <p><small>Эти файлы видны только на этом устройстве. Чтобы их видели все, залей их в репозиторий под именами meme1.jpg, meme2.png… и scream1.mp3, scream2.mp3…</small></p>
+  </div>
+  <div class="card"><button class="btn" id="reset" style="width:100%">Сбросить прогресс</button></div>
+  <footer>Неофициальная фанатская игра. Не связана с Mellstroy и не одобрена им.</footer>
+</section>
+</div>
+
+<nav>
+  <button data-t="click" class="on"><em>👆</em>Клик</button>
+  <button data-t="shop"><em>🛒</em>Магазин</button>
+  <button data-t="slot"><em>🎰</em>Слот</button>
+  <button data-t="ach"><em>🏆</em>Ачивки</button>
+  <button data-t="set"><em>⚙️</em>Ещё</button>
+</nav>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const rnd=a=>a[Math.random()*a.length|0];
+const fmt=n=>{n=Math.floor(n);if(n<10000)return n.toLocaleString("ru-RU");const u=["тыс","млн","млрд","трлн","квдрлн"];let i=-1;while(n>=1000&&i<u.length-1){n/=1000;i++}return n.toFixed(n<100?1:0)+" "+u[i]};
+
+/* ---------- прогресс ---------- */
+const fresh=()=>({score:0,total:0,clicks:0,crits:0,spins:0,jack:0,best:1,own:{},ach:{},vol:70,t:Date.now()});
+let S=fresh();
+try{Object.assign(S,JSON.parse(localStorage.getItem("mell1")||"{}"))}catch(e){}
+const save=()=>{S.t=Date.now();try{localStorage.setItem("mell1",JSON.stringify(S))}catch(e){}};
+
+const UP=[
+ ["finger","👆","Крепкий палец","+1 за клик",15,1,0],
+ ["mic","🎤","Микрофон","+1 в секунду",60,0,1],
+ ["cam","📷","Вебка 4K","+6 в секунду",400,0,6],
+ ["energy","⚡","Энергетик","+10 за клик",900,10,0],
+ ["mods","🛡","Модераторы","+35 в секунду",3000,0,35],
+ ["studio","🏠","Стрим-хата","+200 в секунду",22000,0,200],
+ ["rain","💸","Денежный дождь","+150 за клик",60000,150,0],
+ ["empire","👑","Империя","+1500 в секунду",250000,0,1500]];
+const price=u=>Math.ceil(u[4]*Math.pow(1.15,S.own[u[0]]||0));
+const perClick=()=>1+UP.reduce((s,u)=>s+u[5]*(S.own[u[0]]||0),0);
+const perSec=()=>UP.reduce((s,u)=>s+u[6]*(S.own[u[0]]||0),0);
+const gain=n=>{S.score+=n;S.total+=n};
+
+/* ---------- звук ---------- */
+let AC,master,voices=0,samples=[];
+function audio(){
+ if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();master=AC.createDynamicsCompressor();const g=AC.createGain();master.connect(g);g.connect(AC.destination);master.out=g;pending.splice(0).forEach(decode)}
+ if(AC.state!=="running")AC.resume();
+ master.out.gain.value=S.vol/100;return AC;
+}
+const pending=[];
+function decode(buf){AC.decodeAudioData(buf,b=>samples.push(b),()=>toast("Один звук не прочитался"))}
+function addSound(ab){AC?decode(ab):pending.push(ab)}
+/* синтезированный ор: пила + две форманты «А» */
+function synth(power){
+ const t=AC.currentTime,d=.22+Math.random()*.2+power*.5,f=330+Math.random()*260;
+ const o=AC.createOscillator(),lfo=AC.createOscillator(),lg=AC.createGain(),g=AC.createGain();
+ o.type="sawtooth";
+ o.frequency.setValueAtTime(f*.7,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+d*.3);o.frequency.exponentialRampToValueAtTime(f,t+d);
+ lfo.frequency.value=18+Math.random()*16;lg.gain.value=f*.08;lfo.connect(lg);lg.connect(o.frequency);
+ g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.55,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d);
+ [[850,6],[1300,7],[2800,9]].forEach(([hz,q])=>{const b=AC.createBiquadFilter();b.type="bandpass";b.frequency.value=hz*(.9+Math.random()*.25);b.Q.value=q;o.connect(b);b.connect(g)});
+ g.connect(master);o.start(t);lfo.start(t);o.stop(t+d);lfo.stop(t+d);
+ return o;
+}
+function scream(power=0){
+ if(!S.vol||!audio()||voices>=4)return;
+ let src;
+ if(samples.length){src=AC.createBufferSource();src.buffer=rnd(samples);src.playbackRate.value=.94+Math.random()*.12;src.connect(master);src.start();src.stop(AC.currentTime+(power?4:1.6))}
+ else src=synth(power);
+ voices++;src.onended=()=>voices--;
+}
+function beep(f,d=.07,type="square",at=0){
+ if(!S.vol||!audio())return;const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();
+ o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d);
+}
+
+/* ---------- эффекты ---------- */
+function float(x,y,text,cls=""){const e=document.createElement("div");e.className="float "+cls;e.textContent=text;e.style.left=Math.max(8,Math.min(innerWidth-150,x-30))+"px";e.style.top=y-30+"px";document.body.append(e);setTimeout(()=>e.remove(),800)}
+let memes=[],memeI=0;
+function popMeme(){if(!memes.length)return;const i=new Image();i.src=rnd(memes);i.className="pop";i.alt="";i.style.left=Math.random()*(innerWidth-140)+"px";i.style.top=80+Math.random()*(innerHeight-320)+"px";document.body.append(i);setTimeout(()=>i.remove(),1200)}
+function face(){const b=$("#big");if(!memes.length){b.textContent="ЖМИ!";return}const i=new Image();i.src=memes[memeI%memes.length];i.alt="";b.replaceChildren(i)}
+function shake(){const w=$("#wrap");w.classList.remove("shake");void w.offsetWidth;w.classList.add("shake")}
+let tt,queue=[];
+function toast(m){queue.push(m);if(!tt)nextToast()}
+function nextToast(){const m=queue.shift(),e=$("#toast");if(!m){tt=0;return}e.textContent=m;e.classList.add("on");tt=setTimeout(()=>{e.classList.remove("on");tt=setTimeout(nextToast,300)},2200)}
+
+/* ---------- клик ---------- */
+let combo=0,last=0;
+const mult=()=>1+Math.min(4,Math.floor(combo/25));
+function click(x,y){
+ const now=performance.now();if(now-last<45)return;last=now;
+ combo=Math.min(100,combo+2);S.clicks++;
+ const crit=Math.random()<.04,n=perClick()*mult()*(crit?10:1);
+ gain(n);S.best=Math.max(S.best,mult());
+ float(x+(Math.random()*50-25),y,(crit?"КРИТ +":"+")+fmt(n),crit?"crit":"");
+ scream(crit?1:0);navigator.vibrate&&navigator.vibrate(crit?60:10);
+ if(crit){S.crits++;shake();popMeme()}
+ if(S.clicks%25===0){memeI++;face();popMeme()}
+ render();
+}
+const big=$("#big");
+big.addEventListener("pointerdown",e=>{e.preventDefault();big.classList.add("hit");click(e.clientX,e.clientY)});
+["pointerup","pointerleave","pointercancel"].forEach(ev=>big.addEventListener(ev,()=>big.classList.remove("hit")));
+big.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&!e.repeat){e.preventDefault();const r=big.getBoundingClientRect();click(r.x+r.width/2,r.y+r.height/2)}});
+
+/* ---------- магазин ---------- */
+UP.forEach(u=>{
+ const b=document.createElement("button");b.className="card item";b.id="u-"+u[0];
+ b.innerHTML=`<i>${u[1]}</i><div><b>${u[2]}</b><small>${u[3]}</small></div><span></span>`;
+ b.onclick=()=>{const p=price(u);if(S.score<p)return;S.score-=p;S.own[u[0]]=(S.own[u[0]]||0)+1;audio();beep(660);beep(990,.1,"square",.07);render();save()};
+ $("#t-shop").append(b);
+});
+
+/* ---------- слот: шансы в сумме 100, возврат ≈ 95% ---------- */
+const SYM=[["🍒",30,5],["🎤",25,8],["🔥",20,12],["💰",13,25],["💎",8,60],["7️⃣",4,250]];
+const roll=()=>{let r=Math.random()*100;for(const s of SYM)if((r-=s[1])<0)return s;return SYM[0]};
+const strips=[0,1,2].map(i=>{const r=document.createElement("div");r.className="reel";r.innerHTML=`<div class="strip"><div>${SYM[5-i][0]}</div></div>`;$("#reels").append(r);return r.firstChild});
+$("#pay").innerHTML=[...SYM].reverse().map(s=>`<tr><td>${s[0]} ${s[0]} ${s[0]}</td><td>×${s[2]}</td></tr>`).join("")+"<tr><td>Любая пара</td><td>×1</td></tr>";
+const BETS=[["10",()=>10],["100",()=>100],["10%",()=>Math.floor(S.score*.1)],["ВА-БАНК",()=>Math.floor(S.score)]];
+let bet=0,spinning=false;
+BETS.forEach((b,i)=>{const e=document.createElement("button");e.className="btn"+(i?"":" on");e.textContent=b[0];e.onclick=()=>{bet=i;[...$("#bets").children].forEach((c,j)=>c.classList.toggle("on",i===j));render()};$("#bets").append(e)});
+$("#spin").onclick=()=>{
+ const stake=BETS[bet][1]();if(spinning||stake<1||S.score<stake)return;
+ spinning=true;audio();S.score-=stake;S.spins++;$("#result").textContent="…";$("#reels").classList.remove("win");
+ const res=[roll(),roll(),roll()];
+ /* выигрыш зачисляется и сохраняется сразу, анимация только показывает его */
+ const [a,b,c]=res;let k=0;
+ if(a===b&&b===c)k=a[2];else if(a===b||b===c||a===c)k=1;
+ const win=stake*k;S.score+=win;if(k>1)S.total+=win-stake;if(k===250)S.jack++;save();
+ let shown=win;hidden=shown;render();
+ strips.forEach((s,i)=>{
+  const n=18+i*8,old=s.lastElementChild.textContent;
+  s.style.transition="none";s.style.transform="none";
+  s.innerHTML=[old,...Array.from({length:n},()=>rnd(SYM)[0]),res[i][0]].map(x=>`<div>${x}</div>`).join("");
+  void s.offsetWidth;
+  s.style.transition=`transform ${1+i*.45}s cubic-bezier(.15,.6,.2,1)`;s.style.transform=`translateY(-${(n+1)*120}px)`;
+  setTimeout(()=>beep(220+i*110,.09),1000+i*450);
+ });
+ for(let i=0;i<16;i++)beep(500+i*20,.02,"square",i*.09);
+ setTimeout(()=>{
+  spinning=false;hidden=0;
+  const r=$("#result");
+  if(k>1){r.textContent=(k===250?"ДЖЕКПОТ! +":"ЗАНОС! +")+fmt(win);$("#reels").classList.add("win");scream(1);shake();for(let i=0;i<(k>20?8:3);i++)setTimeout(popMeme,i*150);[523,659,784,1047].forEach((f,i)=>beep(f,.15,"triangle",i*.1))}
+  else if(k===1)r.textContent="Пара — ставка вернулась";
+  else{r.textContent="Мимо";beep(130,.25,"sawtooth")}
+  render();
+ },2000);
+};
+let hidden=0; /* ещё не показанный выигрыш */
+
+/* ---------- ачивки ---------- */
+const ACH=[
+ ["c1","Первый крик","Кликни 1 раз",()=>S.clicks>=1],
+ ["c100","Разогрев","100 кликов",()=>S.clicks>=100],
+ ["c1000","Мозоль","1000 кликов",()=>S.clicks>=1000],
+ ["x5","На эмоциях","Набей комбо ×5",()=>S.best>=5],
+ ["crit","Вот это ор","25 критов",()=>S.crits>=25],
+ ["m1","Первый миллион","Заработай 1 млн всего",()=>S.total>=1e6],
+ ["b1","Миллиардер","Заработай 1 млрд всего",()=>S.total>=1e9],
+ ["sp","Крутильщик","100 вращений",()=>S.spins>=100],
+ ["j","777","Сорви джекпот",()=>S.jack>=1],
+ ["e","Император","Купи «Империю»",()=>S.own.empire>=1]];
+ACH.forEach(a=>{const d=document.createElement("div");d.className="card ach";d.id="a-"+a[0];d.innerHTML=`<b>🏆 ${a[1]}</b><br><small>${a[2]}</small>`;$("#t-ach").append(d)});
+
+function render(){
+ $("#score").textContent=fmt(S.score-hidden);
+ $("#rate").textContent=`за клик ${fmt(perClick())} · в секунду ${fmt(perSec())}`;
+ UP.forEach(u=>{const b=$("#u-"+u[0]),p=price(u);b.disabled=S.score<p;b.lastChild.innerHTML=`${fmt(p)}<br><small>куплено ${S.own[u[0]]||0}</small>`});
+ const st=BETS[bet][1]();$("#spin").disabled=spinning||st<1||S.score<st;
+ $("#spin").textContent=`КРУТИТЬ · ${fmt(st)}`;
+ ACH.forEach(a=>{if(!S.ach[a[0]]&&!hidden&&a[3]()){S.ach[a[0]]=1;toast("🏆 "+a[1])}$("#a-"+a[0]).classList.toggle("got",!!S.ach[a[0]])});
+}
+
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav button,.tab").forEach(e=>e.classList.remove("on"));
+ b.classList.add("on");$("#t-"+b.dataset.t).classList.add("on");scrollTo(0,0);
+});
+
+/* ---------- настройки и свои файлы ---------- */
+$("#vol").value=S.vol;$("#vol").oninput=e=>{S.vol=+e.target.value;if(AC)master.out.gain.value=S.vol/100;save()};
+$("#vol").onchange=()=>scream();
+let wiped=false;
+$("#reset").onclick=()=>{if(confirm("Точно сбросить весь прогресс?")){wiped=true;try{localStorage.removeItem("mell1")}catch(e){}location.reload()}};
+const info=()=>$("#media").textContent=`Картинок: ${memes.length} · криков: ${samples.length+pending.length||"пока синтезатор"}`;
+const db=new Promise(ok=>{try{const r=indexedDB.open("mell",1);r.onupgradeneeded=()=>r.result.createObjectStore("f",{autoIncrement:true});r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)}catch(e){ok(null)}});
+async function use(file){
+ if(file.type.startsWith("image/")){memes.push(URL.createObjectURL(file));face()}
+ else addSound(await file.arrayBuffer());
+ setTimeout(info,300);
+}
+async function addFiles(e){
+ audio();const d=await db;
+ for(const f of e.target.files){use(f);if(d)try{d.transaction("f","readwrite").objectStore("f").add(f)}catch(x){toast("Не получилось сохранить файл")}}
+ toast("Добавлено");e.target.value="";
+}
+$("#fimg").onchange=$("#fsnd").onchange=addFiles;
+$("#clr").onclick=async()=>{const d=await db;if(d){const t=d.transaction("f","readwrite");t.objectStore("f").clear();t.oncomplete=()=>{save();location.reload()}}};
+
+/* файлы из репозитория: meme1..20, scream1..20; нумерация без пропусков */
+async function probe(name,exts,take){
+ if(!location.protocol.startsWith("http"))return;
+ for(let i=1;i<=20;i++){
+  let found=false;
+  for(const x of exts){try{const r=await fetch(`${name}${i}.${x}`);if(r.ok){await take(r,`${name}${i}.${x}`);found=true;break}}catch(e){}}
+  if(!found)break;
+ }
+ info();
+}
+probe("meme",["jpg","png","gif","webp","jpeg"],(r,url)=>{memes.push(url);face()});
+probe("scream",["mp3","wav","ogg","m4a"],async r=>addSound(await r.arrayBuffer()));
+/* файлы под исходными именами тоже подхватываются */
+if(location.protocol.startsWith("http"))["am-am-am-am-mellstroy","mellstroy-am-am-am","mellstroy-stop-stop-stop-stop","mellstroy-smeiotsia"].forEach(async n=>{try{const r=await fetch(n+".mp3");if(r.ok){addSound(await r.arrayBuffer());info()}}catch(e){}});
+db.then(d=>{if(!d)return;const q=d.transaction("f").objectStore("f").getAll();q.onsuccess=()=>q.result.forEach(use)});
+
+/* ---------- цикл ---------- */
+const away=Math.min(7200,(Date.now()-S.t)/1000),off=Math.floor(away*perSec()*.5);
+if(away>60&&off>0){gain(off);toast("Пока тебя не было: +"+fmt(off))}
+let prev=Date.now();
+setInterval(()=>{
+ const now=Date.now(),dt=Math.min(7200,(now-prev)/1000);prev=now;
+ gain(perSec()*dt);
+ if(performance.now()-last>600)combo=Math.max(0,combo-35*dt);
+ $("#fill").style.width=combo+"%";$("#combo").textContent=mult()>1?`КОМБО ×${mult()}`:"Жми быстрее — будет комбо";
+ render();
+},100);
+setInterval(save,3000);
+addEventListener("pagehide",()=>{if(!wiped)save()});
+info();render();
+</script>
+</body>
+</html>
