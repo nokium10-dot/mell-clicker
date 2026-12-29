@@ -239,7 +239,9 @@ function refreshLivePanel(){
    const c=cost(u);b.textContent=fmt(c)+' ЛК';b.disabled=state.coins<c;
   });
   const head=$('content').querySelector('.panel-head .small');if(head)head.textContent='УРОВЕНЬ '+state.level;
- }else if(activeTab==='rooms'){\n  document.querySelectorAll('[data-room-buy]').forEach(b=>{const r=rooms.find(x=>x.id===b.dataset.roomBuy);if(r)b.disabled=state.coins<r.price});\n }else if(activeTab==='stats'){
+ }else if(activeTab==='rooms'){
+  document.querySelectorAll('[data-room-buy]').forEach(b=>{const r=rooms.find(x=>x.id===b.dataset.roomBuy);if(r)b.disabled=state.coins<r.price});
+ }else if(activeTab==='stats'){
   const total=$('stat-total'),click=$('stat-click'),passive=$('stat-passive'),level=$('stat-level');
   if(total)total.textContent=fmt(state.total);if(click)click.textContent=fmt(state.click);
   if(passive)passive.textContent=fmt(state.passive)+'/сек';if(level)level.textContent=state.level;
