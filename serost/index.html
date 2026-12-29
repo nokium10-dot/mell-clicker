@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111214"><title>Серость — кликер</title>
+<style>
+:root{color-scheme:dark;--bg:#101113;--panel:#1a1b1f;--panel2:#222329;--line:#303137;--muted:#999ba5;--text:#f4f4f5;--accent:#d9a64a;--green:#8ac7a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#343239 0,#17181b 42%,var(--bg) 78%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(100%,520px);margin:auto;padding:18px 16px 34px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.brand{font-weight:850;font-size:23px;letter-spacing:-.7px}.brand span{color:var(--accent)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:6px 9px}
+.balance{background:linear-gradient(145deg,#29282a,#1a1b1e);border:1px solid #39373a;border-radius:22px;padding:16px;text-align:center;box-shadow:0 12px 35px #0005}.small{color:var(--muted);font-size:12px}.amount{font-size:clamp(34px,10vw,48px);font-weight:850;letter-spacing:-1.8px;margin:2px 0}.unit{color:var(--accent);font-size:12px;font-weight:750;letter-spacing:2px}.stats{display:flex;justify-content:space-around;margin-top:12px}.stat b{display:block;font-size:15px}.stat span{font-size:11px;color:var(--muted)}
+.cat-wrap{display:grid;place-items:center;padding:20px 0 12px}.cat-button{border:0;background:transparent;padding:0;cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 14px 18px #0008);transition:transform .08s}.cat-button:active{transform:scale(.94)}.cat{width:min(72vw,300px);height:auto;overflow:visible}.hint{color:var(--muted);font-size:12px;text-align:center;margin-top:5px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 12px}.tab{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:11px 6px;border-radius:13px;font-weight:700}.tab.active{color:var(--text);border-color:#a47b3d;background:#30291f}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:800}.upgrade{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid var(--line)}.upgrade:first-of-type{border-top:0}.uicon{width:42px;height:42px;border-radius:13px;background:var(--panel2);display:grid;place-items:center;font-size:21px}.uinfo{flex:1;min-width:0}.uinfo b{display:block;font-size:14px}.uinfo small{color:var(--muted);font-size:11px}.buy{background:#3a3020;color:#f5d69c;border:1px solid #6d512a;border-radius:11px;padding:9px 10px;font-weight:800;min-width:84px}.buy:disabled{opacity:.42}.footer{color:#777982;font-size:10px;text-align:center;margin:18px 0 0}.float{position:fixed;pointer-events:none;font-weight:900;color:#f5c46d;text-shadow:0 2px 8px #000;font-size:22px;animation:rise .75s ease-out forwards}@keyframes rise{to{transform:translateY(-65px);opacity:0}}
+@media(min-height:850px){.cat-wrap{padding-top:30px;padding-bottom:22px}}
+</style></head>
+<body><main>
+<header class="top"><div class="brand">СЕРОСТЬ <span>CLICKER</span></div><div class="tag">ПРОТОТИП 0.1</div></header>
+<section class="balance"><div class="small">ТВОИ ЛАПКОКОИНЫ</div><div class="amount" id="coins">0</div><div class="unit">SEROST COINS</div><div class="stats"><div class="stat"><b id="perClick">+1</b><span>за клик</span></div><div class="stat"><b id="perSec">0</b><span>в секунду</span></div><div class="stat"><b id="level">1</b><span>уровень</span></div></div></section>
+<div class="cat-wrap"><button class="cat-button" id="tap" aria-label="Погладить Серость">
+<svg class="cat" viewBox="0 0 320 300" role="img" aria-label="Серая вислоухая кошка Серость с янтарными глазами и полосатыми носочками">
+<ellipse cx="160" cy="278" rx="100" ry="14" fill="#000" opacity=".3"/>
+<path d="M75 100 Q44 30 94 48 Q119 55 130 91 M245 100 Q276 30 226 48 Q201 55 190 91" fill="#777982" stroke="#a5a6ac" stroke-width="5"/>
+<path d="M79 91 Q68 57 94 61 Q111 67 120 96 M241 91 Q252 57 226 61 Q209 67 200 96" fill="#62646d"/>
+<ellipse cx="160" cy="130" rx="100" ry="91" fill="#888a93" stroke="#b3b4ba" stroke-width="5"/>
+<path d="M76 121 Q89 88 122 95 M244 121 Q231 88 198 95" stroke="#6b6d76" stroke-width="10" fill="none" stroke-linecap="round"/>
+<ellipse cx="119" cy="135" rx="28" ry="33" fill="#f3b74e"/><ellipse cx="201" cy="135" rx="28" ry="33" fill="#f3b74e"/>
+<ellipse cx="119" cy="137" rx="10" ry="24" fill="#27231d"/><ellipse cx="201" cy="137" rx="10" ry="24" fill="#27231d"/>
+<circle cx="109" cy="123" r="7" fill="#fff"/><circle cx="191" cy="123" r="7" fill="#fff"/>
+<path d="M149 168 Q160 157 171 168 Q160 182 149 168" fill="#a96c70"/><path d="M160 178 Q153 191 142 184 M160 178 Q167 191 178 184" stroke="#4b4145" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g stroke="#d4d4d7" stroke-width="2" opacity=".7"><path d="M83 171 L28 160 M85 183 L30 188 M237 171 L292 160 M235 183 L290 188"/></g>
+<path d="M94 221 Q160 192 226 221 L240 278 L80 278Z" fill="#777982" stroke="#a5a6ac" stroke-width="4"/>
+<path d="M93 242 L124 242 L124 278 L93 278Z M196 242 L227 242 L227 278 L196 278Z" fill="#f1f0eb"/>
+<path d="M93 250 L124 250 M93 261 L124 261 M93 272 L124 272 M196 250 L227 250 M196 261 L227 261 M196 272 L227 272" stroke="#292a30" stroke-width="6"/>
+<path d="M126 224 Q160 244 194 224" stroke="#62646d" stroke-width="5" fill="none"/>
+</svg></button><div class="hint">Нажимай на Серость, чтобы получать лапкокоины</div></div>
+<nav class="tabs"><button class="tab active" data-tab="shop">Улучшения</button><button class="tab" data-tab="stats">Статистика</button><button class="tab" data-tab="about">О игре</button></nav>
+<section class="panel" id="content"></section>
+<div class="footer">Сделано pir · Независимая фанатская игра</div></main>
+<script>
+const $=id=>document.getElementById(id);let state={coins:0,total:0,click:1,passive:0,level:1,items:{paw:0,nap:0,helper:0}};
+const upgrades=[{id:'paw',icon:'🐾',name:'Мягкие лапки',desc:'+1 монета за клик',base:15,kind:'click',value:1},{id:'nap',icon:'🧺',name:'Тёплая лежанка',desc:'+1 монета в секунду',base:40,kind:'passive',value:1},{id:'helper',icon:'🐈',name:'Кошачий помощник',desc:'+5 монет в секунду',base:180,kind:'passive',value:5}];
+function cost(u){return Math.floor(u.base*Math.pow(1.55,state.items[u.id]))}
+function fmt(n){return Math.floor(n).toLocaleString('ru-RU')}
+function renderTop(){$('coins').textContent=fmt(state.coins);$('perClick').textContent='+'+fmt(state.click);$('perSec').textContent=fmt(state.passive);$('level').textContent=state.level}
+function renderShop(){$('content').innerHTML='<div class="panel-head"><span>Прокачка Серости</span><span class="small">УРОВЕНЬ '+state.level+'</span></div>'+upgrades.map(u=>{let c=cost(u);return '<div class="upgrade"><div class="uicon">'+u.icon+'</div><div class="uinfo"><b>'+u.name+' · '+state.items[u.id]+'</b><small>'+u.desc+'</small></div><button class="buy" data-buy="'+u.id+'" '+(state.coins<c?'disabled':'')+'>'+fmt(c)+' AM</button></div>'}).join('');document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(b.dataset.buy))}
+function buy(id){let u=upgrades.find(x=>x.id===id),c=cost(u);if(state.coins<c)return;state.coins-=c;state.items[id]++;if(u.kind==='click')state.click+=u.value;else state.passive+=u.value;state.level=1+Object.values(state.items).reduce((a,b)=>a+b,0);save();render()}
+function renderTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='shop')renderShop();if(tab==='stats')$('content').innerHTML='<div class="panel-head">Статистика</div><div class="upgrade"><div class="uinfo"><b>'+fmt(state.total)+'</b><small>Всего заработано</small></div></div><div class="upgrade"><div class="uinfo"><b>'+fmt(state.click)+'</b><small>Монет за нажатие</small></div></div><div class="upgrade"><div class="uinfo"><b>'+fmt(state.passive)+'/сек</b><small>Пассивный доход</small></div></div><div class="upgrade"><div class="uinfo"><b>'+state.level+'</b><small>Уровень Серости</small></div></div>';if(tab==='about')$('content').innerHTML='<div class="panel-head">О проекте</div><p>Серость Кликер — самостоятельная фанатская игра про серую вислоухую кошку Серость.</p><p class="small">Прототип 0.1. Прогресс хранится на этом устройстве. Автор реализации: pir.</p>'}
+function render(){renderTop();renderShop()}function save(){localStorage.setItem('serost-clicker-save',JSON.stringify(state))}
+function load(){try{let x=JSON.parse(localStorage.getItem('serost-clicker-save'));if(x&&x.items)state={...state,...x,items:{...state.items,...x.items}}}catch{}}
+$('tap').addEventListener('click',e=>{state.coins+=state.click;state.total+=state.click;let f=document.createElement('div');f.className='float';f.textContent='+'+state.click;f.style.left=(e.clientX-12)+'px';f.style.top=(e.clientY-10)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),760);renderTop();save()});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>renderTab(b.dataset.tab)));
+setInterval(()=>{if(state.passive){state.coins+=state.passive;state.total+=state.passive;renderTop();save()}},1000);
+load();render();
+</script></body></html>
