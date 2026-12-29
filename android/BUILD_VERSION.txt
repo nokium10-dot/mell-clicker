@@ -1,0 +1,2 @@
+Serost Clicker Android build trigger
+Version: 0.1
