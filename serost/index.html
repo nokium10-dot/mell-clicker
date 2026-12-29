@@ -35,11 +35,22 @@ main{width:min(100%,520px);margin:auto;padding:18px 16px calc(124px + env(safe-a
 .buy:disabled{opacity:.42}
 .footer{color:#777982;font-size:10px;text-align:center;margin:18px 0 0}
 .stat-value{font-size:18px!important}
-.bottom-nav{position:fixed;z-index:20;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 30px),490px);min-height:68px;padding:7px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;border:1px solid var(--glass-edge);border-radius:24px;overflow:hidden;background:linear-gradient(135deg,rgba(245,245,252,.23),rgba(210,214,228,.105) 42%,rgba(255,255,255,.075));-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);box-shadow:0 16px 42px #0008,0 2px 8px #0005,inset 0 1.5px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(255,255,255,.08)}
+.bottom-nav{position:fixed;z-index:20;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 30px),490px);min-height:68px;padding:7px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;border:1px solid var(--glass-edge);border-radius:24px;overflow:hidden;background:linear-gradient(135deg,rgba(245,245,252,.23),rgba(210,214,228,.105) 42%,rgba(255,255,255,.075));-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);box-shadow:0 16px 42px #0008,0 2px 8px #0005,inset 0 1.5px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(255,255,255,.08)}
 .bottom-nav:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 15% 0%,rgba(255,255,255,.42),transparent 38%),linear-gradient(180deg,rgba(255,255,255,.13),transparent 45%,rgba(255,255,255,.035));opacity:.95}
 .bottom-nav:after{content:"";position:absolute;inset:1px;border-radius:22px;border:1px solid rgba(255,255,255,.09);pointer-events:none}
-.tab{position:relative;z-index:1;min-width:0;border:1px solid transparent;border-radius:17px;background:transparent;color:rgba(245,245,250,.73);font-weight:700;font-size:12px;padding:9px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:background .22s ease,color .22s ease,transform .22s ease}
+.tab{position:relative;z-index:1;min-width:0;border:1px solid transparent;border-radius:17px;background:transparent;color:rgba(245,245,250,.73);font-weight:700;font-size:11px;padding:8px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:background .22s ease,color .22s ease,transform .22s ease}
 .tab svg{width:19px;height:19px;opacity:.9}.tab.active{color:#fff;background:linear-gradient(145deg,rgba(255,255,255,.31),rgba(255,255,255,.12));border-color:rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 9px rgba(0,0,0,.13)}.tab:active{transform:scale(.96)}
+.room-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.room-card{position:relative;min-width:0;overflow:hidden;border:1px solid #ffffff13;border-radius:17px;padding:12px;background:linear-gradient(145deg,#2c2d33,#1c1d22);box-shadow:inset 0 1px 0 #ffffff0b}
+.room-card.active{border-color:#b58d50;box-shadow:inset 0 0 0 1px #b58d5033,0 5px 16px #0003}
+.room-icon{font-size:31px;line-height:1.2;margin-bottom:8px;filter:drop-shadow(0 3px 4px #0006)}
+.room-card b{display:block;font-size:13px;line-height:1.25;min-height:32px}
+.room-card p{color:var(--muted);font-size:10px;line-height:1.35;min-height:29px;margin:6px 0}
+.room-income{color:#e5c27e;font-weight:800;font-size:11px;margin:7px 0}
+.room-card .buy{width:100%;min-width:0;padding:9px 5px;font-size:11px}
+.room-card .buy.room-pick{background:linear-gradient(145deg,#34353b,#27282e);color:#e8e8ec;border-color:#565861}
+.rooms-note{font-size:11px;color:var(--muted);line-height:1.45;margin:0 0 12px}
+.tab span{white-space:nowrap}
 .settings-overlay{position:fixed;z-index:40;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:18px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(0,0,0,.0);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,background .28s ease,visibility .28s}
 .settings-overlay.open{opacity:1;visibility:visible;pointer-events:auto;background:rgba(0,0,0,.58)}
 .settings-sheet{width:min(100%,490px);border:1px solid rgba(255,255,255,.27);border-radius:28px;padding:18px;background:linear-gradient(145deg,rgba(53,54,62,.94),rgba(25,26,31,.94));-webkit-backdrop-filter:blur(34px) saturate(170%);backdrop-filter:blur(34px) saturate(170%);box-shadow:0 22px 70px #000b,inset 0 1px 0 #ffffff24;transform:translateY(38px) scale(.97);opacity:0;transition:transform .38s cubic-bezier(.18,.84,.22,1),opacity .25s ease}
@@ -59,7 +70,7 @@ main{width:min(100%,520px);margin:auto;padding:18px 16px calc(124px + env(safe-a
 <main>
 <header class="top">
   <div class="brand">СЕРОСТЬ <span>CLICKER</span></div>
-  <div class="top-actions"><div class="tag">ЛК · v0.2</div><button class="settings-open" id="openSettings" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.1.9-1.6 2.8-1.4-.6a2 2 0 0 0-1.7.2l-.2.1-.2 1.5h-3.2l-.2-1.5a2 2 0 0 0-1.8-1.1l-.2.1-1.4.6-1.6-2.8 1.1-.9A2 2 0 0 0 8.8 12l-1.1-.9 1.6-2.8 1.4.6a2 2 0 0 0 2-.4l.2-1.5h3.2l.2 1.5a2 2 0 0 0 1.8 1.1l.2-.1 1.4-.6 1.6 2.8-1.1.9A2 2 0 0 0 19.4 15Z" transform="translate(-1 -1) scale(.96)"/></svg></button></div>
+  <div class="top-actions"><div class="tag">ЛК · v0.3</div><button class="settings-open" id="openSettings" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.1.9-1.6 2.8-1.4-.6a2 2 0 0 0-1.7.2l-.2.1-.2 1.5h-3.2l-.2-1.5a2 2 0 0 0-1.8-1.1l-.2.1-1.4.6-1.6-2.8 1.1-.9A2 2 0 0 0 8.8 12l-1.1-.9 1.6-2.8 1.4.6a2 2 0 0 0 2-.4l.2-1.5h3.2l.2 1.5a2 2 0 0 0 1.8 1.1l.2-.1 1.4-.6 1.6 2.8-1.1.9A2 2 0 0 0 19.4 15Z" transform="translate(-1 -1) scale(.96)"/></svg></button></div>
 </header>
 <section class="balance">
   <div class="small">ТВОИ ЛАПКОКОИНЫ</div><div class="amount" id="coins">0</div><div class="unit">ЛК · ЛАПКОКОИНЫ</div>
@@ -132,6 +143,7 @@ main{width:min(100%,520px);margin:auto;padding:18px 16px calc(124px + env(safe-a
 <nav class="bottom-nav" aria-label="Разделы">
  <button class="tab active" data-tab="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9l8-5 8 5v10"/><path d="M9 19v-6h6v6"/></svg><span>Улучшения</span></button>
  <button class="tab" data-tab="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 6-7"/></svg><span>Статистика</span></button>
+ <button class="tab" data-tab="rooms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg><span>Комнаты</span></button>
  <button class="tab" data-tab="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>О игре</span></button>
 </nav>
 <div class="settings-overlay" id="settingsOverlay" aria-hidden="true">
@@ -144,24 +156,46 @@ main{width:min(100%,520px);margin:auto;padding:18px 16px calc(124px + env(safe-a
 </div>
 <script>
 const $=id=>document.getElementById(id);
-let state={coins:0,total:0,click:1,passive:0,level:1,items:{paw:0,nap:0,helper:0}};
+let state={coins:0,total:0,click:1,passive:0,level:1,items:{paw:0,nap:0,helper:0},rooms:{bedroom:true},activeRoom:'bedroom'};
 let activeTab='shop',animations=true,lastTick=Date.now(),lastSave=0;
 const upgrades=[
  {id:'paw',icon:'🐾',name:'Мягкие лапки',desc:'+1 ЛК за клик',base:15,kind:'click',value:1},
+ {id:'claws',icon:'🧤',name:'Уход за коготками',desc:'+2 ЛК за клик',base:65,kind:'click',value:2},
+ {id:'fish',icon:'🐟',name:'Свежая рыбка',desc:'+4 ЛК за клик',base:190,kind:'click',value:4},
+ {id:'laser',icon:'🔴',name:'Лазерная игрушка',desc:'+8 ЛК за клик',base:520,kind:'click',value:8},
+ {id:'training',icon:'🎓',name:'Кошачья дрессировка',desc:'+16 ЛК за клик',base:1400,kind:'click',value:16},
  {id:'nap',icon:'🧺',name:'Тёплая лежанка',desc:'+1 ЛК в секунду',base:40,kind:'passive',value:1},
- {id:'helper',icon:'🐈',name:'Кошачий помощник',desc:'+5 ЛК в секунду',base:180,kind:'passive',value:5}
+ {id:'helper',icon:'🐈',name:'Кошачий помощник',desc:'+5 ЛК в секунду',base:180,kind:'passive',value:5},
+ {id:'feeder',icon:'🥣',name:'Умная кормушка',desc:'+12 ЛК в секунду',base:650,kind:'passive',value:12},
+ {id:'fountain',icon:'⛲',name:'Питьевой фонтанчик',desc:'+25 ЛК в секунду',base:1800,kind:'passive',value:25},
+ {id:'tower',icon:'🗼',name:'Высокий игровой комплекс',desc:'+60 ЛК в секунду',base:6200,kind:'passive',value:60},
+ {id:'robot',icon:'🤖',name:'Робот-няня',desc:'+140 ЛК в секунду',base:18000,kind:'passive',value:140},
+ {id:'sitter',icon:'🧑‍🍳',name:'Профессиональный котоняня',desc:'+350 ЛК в секунду',base:65000,kind:'passive',value:350},
+ {id:'sunny',icon:'☀️',name:'Место у солнечного окна',desc:'+800 ЛК в секунду',base:210000,kind:'passive',value:800},
+ {id:'plush',icon:'🧸',name:'Королевский плюшевый трон',desc:'+1 800 ЛК в секунду',base:680000,kind:'passive',value:1800},
+ {id:'cloud',icon:'☁️',name:'Облачная кошачья кровать',desc:'+4 200 ЛК в секунду',base:2100000,kind:'passive',value:4200}
 ];
-function cost(u){return Math.floor(u.base*Math.pow(1.55,state.items[u.id]))}
+const rooms=[
+ {id:'bedroom',icon:'🛏️',name:'Спальня Серости',desc:'Его уютное личное место.',price:0,income:0},
+ {id:'living',icon:'🛋️',name:'Гостиная',desc:'Мягкий диван и место для игр.',price:500,income:2},
+ {id:'kitchen',icon:'🍽️',name:'Кухня',desc:'Всегда есть свежая еда.',price:1600,income:6},
+ {id:'playroom',icon:'🧶',name:'Игровая',desc:'Игрушки, тоннели и когтеточки.',price:5000,income:20},
+ {id:'balcony',icon:'🌇',name:'Балкон',desc:'Тёплое место смотреть на город.',price:12000,income:45},
+ {id:'garden',icon:'🌿',name:'Зимний сад',desc:'Растения и солнечные полянки.',price:45000,income:160},
+ {id:'studio',icon:'🎨',name:'Творческая мастерская',desc:'Комната для новых игрушек.',price:150000,income:500},
+ {id:'attic',icon:'🌙',name:'Секретный чердак',desc:'Самое загадочное место дома.',price:500000,income:1800}
+];
+function cost(u){return Math.floor(u.base*Math.pow(1.55,state.items[u.id]||0))}
 function fmt(n){return Math.floor(n).toLocaleString('ru-RU')}
 function save(){try{localStorage.setItem('serost-clicker-save',JSON.stringify(state));lastSave=Date.now()}catch(e){}}
-function load(){try{const x=JSON.parse(localStorage.getItem('serost-clicker-save'));if(x&&x.items)state={...state,...x,items:{...state.items,...x.items}}}catch(e){}}
+function load(){try{const x=JSON.parse(localStorage.getItem('serost-clicker-save'));if(x&&x.items)state={...state,...x,items:{...state.items,...x.items},rooms:{bedroom:true,...(x.rooms||{})},activeRoom:x.activeRoom||'bedroom'}}catch(e){}}
 function renderTop(){
  $('coins').textContent=fmt(state.coins);$('perClick').textContent='+'+fmt(state.click);
  $('perSec').textContent=fmt(state.passive);$('level').textContent=state.level;
 }
 function renderShop(){
  $('content').innerHTML='<div class="panel-head"><span>Прокачка Серости</span><span class="small">УРОВЕНЬ '+state.level+'</span></div>'+
- upgrades.map(u=>'<div class="upgrade"><div class="uicon">'+u.icon+'</div><div class="uinfo"><b>'+u.name+' · '+state.items[u.id]+'</b><small>'+u.desc+'</small></div><button class="buy" data-buy="'+u.id+'" '+(state.coins<cost(u)?'disabled':'')+'>'+fmt(cost(u))+' ЛК</button></div>').join('');
+ upgrades.map(u=>'<div class="upgrade"><div class="uicon">'+u.icon+'</div><div class="uinfo"><b>'+u.name+' · '+(state.items[u.id]||0)+'</b><small>'+u.desc+'</small></div><button class="buy" data-buy="'+u.id+'" '+(state.coins<cost(u)?'disabled':'')+'>'+fmt(cost(u))+' ЛК</button></div>').join('');
  document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(b.dataset.buy));
 }
 function renderStats(){
@@ -171,13 +205,32 @@ function renderStats(){
  '<div class="upgrade"><div class="uinfo"><b class="stat-value" id="stat-passive">'+fmt(state.passive)+'/сек</b><small>Пассивный доход</small></div></div>'+
  '<div class="upgrade"><div class="uinfo"><b class="stat-value" id="stat-level">'+state.level+'</b><small>Уровень Серости</small></div></div>';
 }
+function renderRooms(){
+ const opened=rooms.filter(r=>state.rooms[r.id]).length;
+ $('content').innerHTML='<div class="panel-head"><span>Дом Серости</span><span class="small">'+opened+'/'+rooms.length+' ОТКРЫТО</span></div>'+
+ '<p class="rooms-note">Открывай новые комнаты. Каждая добавляет постоянный доход в ЛК в секунду. Выбранная комната — место, где Серость отдыхает сейчас.</p>'+
+ '<div class="room-grid">'+rooms.map(r=>{
+  const owned=!!state.rooms[r.id],active=state.activeRoom===r.id;
+  const action=owned?'<button class="buy room-pick" data-room-select="'+r.id+'" '+(active?'disabled':'')+'>'+(active?'Сейчас здесь':'Выбрать')+'</button>':
+   '<button class="buy" data-room-buy="'+r.id+'" '+(state.coins<r.price?'disabled':'')+'>'+fmt(r.price)+' ЛК</button>';
+  return '<article class="room-card '+(active?'active':'')+'"><div class="room-icon">'+r.icon+'</div><b>'+r.name+'</b><p>'+r.desc+'</p><div class="room-income">+'+fmt(r.income)+' ЛК/сек</div>'+action+'</article>';
+ }).join('')+'</div>';
+ document.querySelectorAll('[data-room-buy]').forEach(b=>b.onclick=()=>buyRoom(b.dataset.roomBuy));
+ document.querySelectorAll('[data-room-select]').forEach(b=>b.onclick=()=>selectRoom(b.dataset.roomSelect));
+}
+function buyRoom(id){
+ const r=rooms.find(x=>x.id===id);if(!r||state.rooms[id]||state.coins<r.price)return;
+ state.coins-=r.price;state.rooms[id]=true;state.passive+=r.income;state.activeRoom=id;
+ save();renderAll();
+}
+function selectRoom(id){if(!state.rooms[id])return;state.activeRoom=id;save();renderRooms()}
 function renderAbout(){
- $('content').innerHTML='<div class="panel-head">О проекте</div><p>«Серость Кликер» — самостоятельная игра про серую вислоухую кошку Серость.</p><p class="small">Версия 0.2. Прогресс хранится на этом устройстве. Автор реализации: pir.</p><p class="small">Твоя задача — заботиться о Серости, покупать улучшения и собирать ЛК.</p>';
+ $('content').innerHTML='<div class="panel-head">О проекте</div><p>«Серость Кликер» — самостоятельная игра про серую вислоухую кошку Серость.</p><p class="small">Версия 0.3. Прогресс хранится на этом устройстве. Автор реализации: pir.</p><p class="small">Твоя задача — заботиться о Серости, покупать улучшения и собирать ЛК.</p>';
 }
 function renderTab(tab){
  activeTab=tab;
  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
- if(tab==='shop')renderShop();else if(tab==='stats')renderStats();else renderAbout();
+ if(tab==='shop')renderShop();else if(tab==='stats')renderStats();else if(tab==='rooms')renderRooms();else renderAbout();
 }
 function refreshLivePanel(){
  if(activeTab==='shop'){
@@ -186,7 +239,7 @@ function refreshLivePanel(){
    const c=cost(u);b.textContent=fmt(c)+' ЛК';b.disabled=state.coins<c;
   });
   const head=$('content').querySelector('.panel-head .small');if(head)head.textContent='УРОВЕНЬ '+state.level;
- }else if(activeTab==='stats'){
+ }else if(activeTab==='rooms'){\n  document.querySelectorAll('[data-room-buy]').forEach(b=>{const r=rooms.find(x=>x.id===b.dataset.roomBuy);if(r)b.disabled=state.coins<r.price});\n }else if(activeTab==='stats'){
   const total=$('stat-total'),click=$('stat-click'),passive=$('stat-passive'),level=$('stat-level');
   if(total)total.textContent=fmt(state.total);if(click)click.textContent=fmt(state.click);
   if(passive)passive.textContent=fmt(state.passive)+'/сек';if(level)level.textContent=state.level;
@@ -217,7 +270,7 @@ $('animationsSwitch').addEventListener('click',()=>{
 });
 $('resetProgress').addEventListener('click',()=>{
  if(!window.confirm('Сбросить весь прогресс Серости?'))return;
- state={coins:0,total:0,click:1,passive:0,level:1,items:{paw:0,nap:0,helper:0}};
+ state={coins:0,total:0,click:1,passive:0,level:1,items:{paw:0,nap:0,helper:0},rooms:{bedroom:true},activeRoom:'bedroom'};
  save();renderAll();closeSettings();
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else lastTick=Date.now()});
